@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Sổ Mua Củi</title>
+<meta name="theme-color" content="#0f172a"/>
+<link rel="manifest" href="./manifest.json"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:24px}
+header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:40}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px}
+.bico{width:34px;height:34px;border-radius:8px;background:#b45309;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand h1{margin:0;font-size:15px}
+.brand p{margin:2px 0 0;font-size:11px;color:#94a3b8}
+input[type=month]{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 8px;border-radius:8px;font-size:13px;color-scheme:dark}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.tabs button{border:0;border-radius:8px;padding:9px;font-size:13px;font-weight:700;background:#1e293b;color:#cbd5e1;cursor:pointer}
+.tabs button.active{background:#f59e0b;color:#0f172a}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.acts button{border:0;border-radius:7px;padding:7px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
+.be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
+.wrap{padding:10px;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
+.ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0}
+.ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
+.bclr{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:5px 4px;text-align:center;vertical-align:middle}
+th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7px 5px;white-space:nowrap}
+.t1{background:#0f172a}.t2{background:#1e3a8a}.t3{background:#b45309}.t4{background:#9f1239}.t5{background:#334155}.t6{background:#065f46}.t7{background:#475569}.t8{background:#c2410c}
+.st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:44px;border-right:2px solid #cbd5e1}
+thead .st{z-index:15}
+tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
+td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;text-align:center;background:#fff}
+.cw{min-width:125px}.cw input,.cg input{text-align:left;font-weight:400}.cn{min-width:78px}.co{min-width:98px}.cc{min-width:74px}.ct{min-width:102px;font-weight:800;color:#065f46;text-align:right;padding-right:6px}.cg{min-width:125px}.ca{min-width:58px}
+.badd{background:#ffedd5;color:#c2410c;border:1px solid #fdba74;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
+.bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
+@media(min-width:640px){.sg{grid-template-columns:repeat(4,1fr)}.fg{grid-template-columns:1fr 1fr!important}}
+.sb{border-radius:9px;padding:9px;border:1px solid #e2e8f0;background:#f8fafc}
+.sb.a{background:#fffbeb;border-color:#fde68a}.sb.b{background:#eff6ff;border-color:#bfdbfe}.sb.g{background:#ecfdf5;border-color:#a7f3d0}.sb.r{background:#fff1f2;border-color:#fecdd3}
+.sl{font-size:11px;color:#64748b;font-weight:700}.sv{font-size:16px;font-weight:800;margin-top:3px}
+.fg{display:grid;grid-template-columns:1fr;gap:8px;padding:0 10px 12px}
+.fc{border-radius:10px;padding:11px;color:#fff}
+.fl{background:linear-gradient(135deg,#0f766e,#065f46)}.fv{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:20px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
+.hide{display:none!important}
+@media print{.tabs,.acts,.bclr,.badd,.bdel{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="htop">
+    <div class="brand"><div class="bico">🪵</div><div><h1>Sổ Mua Củi</h1><p>Củi Mai Tiêu & Củi Tạp • Bảng 31 ngày offline</p></div></div>
+    <input type="month" id="mp"/>
+  </div>
+  <div class="tabs">
+    <button id="tMT" class="active" onclick="sw('mt')">🌲 Củi Mai Tiêu</button>
+    <button id="tT" onclick="sw('t')">🪵 Củi Tạp</button>
+  </div>
+  <div class="acts">
+    <button class="be" onclick="exJ()">📤 Xuất JSON</button>
+    <button class="bi" onclick="imp.click()">📥 Nhập JSON</button>
+    <button class="bc" onclick="exC()">📊 Xuất CSV</button>
+    <button class="bp" onclick="print()">🖨️ In bảng</button>
+    <input type="file" id="imp" accept=".json" class="hide" onchange="imJ(event)"/>
+  </div>
+</header>
+<div class="wrap">
+  <section class="card" id="sMT">
+    <div class="ch"><div><h2 id="hMT">Bảng Củi Mai Tiêu</h2><p>Hỗ trợ số khối thập phân (VD: 4,5). Bấm + để thêm xe trong ngày.</p></div><button class="bclr" onclick="clr('mt')">Xóa trắng</button></div>
+    <div class="tw"><table>
+      <thead><tr><th class="t1 st">Ngày</th><th class="t2">Tên người bán</th><th class="t3">Số khối</th><th class="t4">Đơn giá</th><th class="t5">Loại tiền</th><th class="t6">Thành tiền</th><th class="t7">Ghi chú</th><th class="t8">Thêm</th></tr></thead>
+      <tbody id="bMT"></tbody>
+    </table></div>
+  </section>
+  <section class="card hide" id="sT">
+    <div class="ch"><div><h2 id="hT">Bảng Củi Tạp</h2><p>Hỗ trợ số khối thập phân (VD: 4,5). Bấm + để thêm xe trong ngày.</p></div><button class="bclr" onclick="clr('t')">Xóa trắng</button></div>
+    <div class="tw"><table>
+      <thead><tr><th class="t1 st">Ngày</th><th class="t2">Tên người bán</th><th class="t3">Số khối</th><th class="t4">Đơn giá</th><th class="t5">Loại tiền</th><th class="t6">Thành tiền</th><th class="t7">Ghi chú</th><th class="t8">Thêm</th></tr></thead>
+      <tbody id="bT"></tbody>
+    </table></div>
+  </section>
+  <section class="card">
+    <div class="ch"><div><h2>📊 Thống Kê Tổng Hợp Tháng</h2><p>Tách riêng Củi Mai Tiêu, Củi Tạp và 2 quỹ LAK / VND</p></div></div>
+    <div class="sg">
+      <div class="sb a"><div class="sl">Khối Mai Tiêu</div><div class="sv" id="kMT">0 khối</div></div>
+      <div class="sb b"><div class="sl">Khối Củi Tạp</div><div class="sv" id="kT">0 khối</div></div>
+      <div class="sb g"><div class="sl">Tổng số khối</div><div class="sv" id="kAll">0 khối</div></div>
+      <div class="sb r"><div class="sl">Số lượt/xe mua</div><div class="sv" id="cXe">0 xe</div></div>
+    </div>
+    <div class="fg">
+      <div class="fc fl"><div class="ft">QUỸ LAK (Kíp Lào)</div><div class="fm" id="lTot">0 LAK</div><div class="fd" id="lDet">Mai Tiêu: 0 • Củi Tạp: 0</div></div>
+      <div class="fc fv"><div class="ft">QUỸ VND (Việt Nam Đồng)</div><div class="fm" id="vTot">0 VND</div><div class="fd" id="vDet">Mai Tiêu: 0 • Củi Tạp: 0</div></div>
+    </div>
+  </section>
+</div>
+<script>
+const PK='mua_cui_v1_',$=id=>document.getElementById(id);
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const pN=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const fM=n=>Math.round(n||0).toLocaleString('en-US'),fD=n=>(Math.round((n||0)*100)/100).toString().replace('.',',');
+const esc=s=>String(s||'').replace(/"/g,'&quot;');
+const now=new Date(),defM=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+let cur=defM,D=empty();$('mp').value=defM;
+function row(){return{s:'',k:'',p:'',cur:'LAK',note:''}}
+function empty(){let mt={},t={};for(let d=1;d<=31;d++){mt[d]=[row()];t[d]=[row()]}return{month:cur,mt,t}}
+function load(m){cur=m;D=empty();let raw=localStorage.getItem(PK+m);if(raw)try{let x=JSON.parse(raw);['mt','t'].forEach(tp=>{for(let d=1;d<=31;d++)if(Array.isArray(x[tp]?.[d])&&x[tp][d].length)D[tp][d]=x[tp][d]})}catch(e){}let[y,mo]=m.split('-');$('hMT').textContent=`Bảng Củi Mai Tiêu (${mo}/${y})`;$('hT').textContent=`Bảng Củi Tạp (${mo}/${y})`;rTb('mt');rTb('t');sum()}
+function save(){localStorage.setItem(PK+cur,JSON.stringify(D));sum()}
+function sw(tp){let isM=tp=='mt';$('sMT').classList.toggle('hide',!isM);$('sT').classList.toggle('hide',isM);$('tMT').classList.toggle('active',isM);$('tT').classList.toggle('active',!isM)}
+function rTb(tp){let h='';for(let d=1;d<=31;d++){D[tp][d].forEach((x,i)=>{let tt=pN(x.k)*pN(x.p);h+=`<tr><td class="st">${i?'':String(d).padStart(2,'0')}</td><td class="cw"><input type="text" placeholder="Tên người bán" value="${esc(x.s)}" oninput="u(${d},${i},'${tp}','s',this.value)"/></td><td class="cn"><input type="text" inputmode="decimal" placeholder="0" value="${esc(x.k)}" oninput="u(${d},${i},'${tp}','k',this.value)"/></td><td class="co"><input type="text" inputmode="numeric" placeholder="0" value="${esc(x.p)}" oninput="u(${d},${i},'${tp}','p',this.value)"/></td><td class="cc"><select onchange="u(${d},${i},'${tp}','cur',this.value)"><option value="LAK"${x.cur=='LAK'?' selected':''}>LAK</option><option value="VND"${x.cur=='VND'?' selected':''}>VND</option></select></td><td class="ct" id="tt_${tp}_${d}_${i}">${tt>0?fM(tt):0}</td><td class="cg"><input type="text" placeholder="..." value="${esc(x.note)}" oninput="u(${d},${i},'${tp}','note',this.value)"/></td><td class="ca">${i?`<button class="bdel" onclick="del('${tp}',${d},${i})">Xóa</button>`:`<button class="badd" onclick="add('${tp}',${d})">+</button>`}</td></tr>`})}$(tp=='mt'?'bMT':'bT').innerHTML=h}
+function u(d,i,tp,f,v){D[tp][d][i][f]=v;let x=D[tp][d][i],tt=pN(x.k)*pN(x.p),el=$(`tt_${tp}_${d}_${i}`);if(el)el.textContent=tt>0?fM(tt):0;save()}
+function add(tp,d){D[tp][d].push(row());rTb(tp);save()}
+function del(tp,d,i){D[tp][d].splice(i,1);rTb(tp);save()}
+function clr(tp){let nm=tp=='mt'?'Củi Mai Tiêu':'Củi Tạp';if(!confirm(`Xóa trắng ${nm} tháng ${cur}?`))return;for(let d=1;d<=31;d++)D[tp][d]=[row()];rTb(tp);save()}
+function sum(){let km=0,kt=0,xe=0,lm=0,lt=0,vm=0,vt=0;['mt','t'].forEach(tp=>{for(let d=1;d<=31;d++)D[tp][d].forEach(x=>{let k=pN(x.k),p=pN(x.p),tt=k*p;if(k>0||tt>0||x.s.trim())xe++;if(tp=='mt'){km+=k;x.cur=='VND'?vm+=tt:lm+=tt}else{kt+=k;x.cur=='VND'?vt+=tt:lt+=tt}})});$('kMT').textContent=fD(km)+' khối';$('kT').textContent=fD(kt)+' khối';$('kAll').textContent=fD(km+kt)+' khối';$('cXe').textContent=xe+' xe';$('lTot').textContent=fM(lm+lt)+' LAK';$('lDet').textContent=`Mai Tiêu: ${fM(lm)} • Củi Tạp: ${fM(lt)}`;$('vTot').textContent=fM(vm+vt)+' VND';$('vDet').textContent=`Mai Tiêu: ${fM(vm)} • Củi Tạp: ${fM(vt)}`}
+function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exJ(){dl(JSON.stringify(D,null,2),`mua_cui_${cur}.json`,'application/json')}
+function imJ(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=ev=>{try{let x=JSON.parse(ev.target.result);if(x.mt&&x.t){if(x.month){cur=x.month;$('mp').value=cur}D=x;save();load(cur);alert('Nhập thành công!')}else alert('File sai định dạng!')}catch(err){alert('Không đọc được file!')}};rd.readAsText(f);e.target.value=''}
+function exC(){let L=['SO MUA CUI '+cur,'Loai,Ngay,NguoiBan,SoKhoi,DonGia,Tien,ThanhTien,GhiChu'];['mt','t'].forEach(tp=>{let nm=tp=='mt'?'Mai Tieu':'Cui Tap';for(let d=1;d<=31;d++)D[tp][d].forEach(x=>{let k=pN(x.k),p=pN(x.p);if(k>0||p>0||x.s.trim())L.push(`${nm},${d},"${(x.s||'').replace(/"/g,'""')}","${x.k}","${x.p}",${x.cur},${Math.round(k*p)},"${(x.note||'').replace(/"/g,'""')}"`)})});dl('\uFEFF'+L.join('\n'),`mua_cui_${cur}.csv`,'text/csv;charset=utf-8;')}
+$('mp').onchange=e=>{if(e.target.value)load(e.target.value)};
+load(defM);
+</script>
+</body>
+</html>
