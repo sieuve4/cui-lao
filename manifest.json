@@ -1,7 +1,7 @@
 {
   "name": "Sổ Mua Củi",
   "short_name": "Mua Củi",
-  "description": "Sổ theo dõi mua củi mai tiêu và củi tạp, có chọn lịch ngày, đơn giá mặc định (500,000 & 200,000) và tùy chọn tự sửa giá khi chênh lệch.",
+  "description": "Sổ theo dõi mua củi mai tiêu và củi tạp, có chọn lịch ngày, đơn giá mặc định (500,000 & 200,000), tùy chọn tự sửa giá và chọn đơn vị tiền LAK (mặc định) hoặc VND.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

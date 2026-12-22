@@ -22,7 +22,7 @@ header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
 .be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
-.wrap{padding:10px;max-width:1100px;margin:auto}
+.wrap{padding:10px;max-width:1180px;margin:auto}
 .card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
 .ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
 .ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
@@ -38,26 +38,32 @@ th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7p
 .st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:34px;border-right:2px solid #cbd5e1}
 thead .st{z-index:15}
 tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
-td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;background:#fff}
+td input,td select{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;background:#fff}
 .cd{min-width:138px}
 .cd input{text-align:center;padding:6px 4px;font-size:13px}
 .cq{min-width:74px}.cq input{text-align:center}
-.cp{min-width:118px}.cp input{text-align:right;padding-right:8px}
+.cp{min-width:124px}.cp input{text-align:right;padding-right:8px}
 .cp input.is-custom{border-color:#d97706;background:#fffbeb;color:#92400e}
-.ct{min-width:118px;font-weight:800;text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap}
-.cn{min-width:140px}.cn input{text-align:left;font-weight:500}
+.ccur{min-width:82px}
+.ccur select{text-align:center;padding:6px 2px;font-size:13px;font-weight:800;cursor:pointer}
+.ccur select.cur-lak{background:#f0fdfa;color:#0f766e;border-color:#5eead4}
+.ccur select.cur-vnd{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
+.ct{min-width:126px;font-weight:800;text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap}
+.cn{min-width:135px}.cn input{text-align:left;font-weight:500}
 .ca{min-width:92px;white-space:nowrap}
 .baddRow{background:#dcfce7;color:#15803d;border:1px solid #86efac;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer;margin-right:4px}
 .bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
 .pwrap{display:flex;align-items:center;gap:4px}
 .breset{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;border-radius:5px;padding:4px 5px;font-size:10px;font-weight:700;cursor:pointer;flex-shrink:0}
 .fg{display:grid;grid-template-columns:1fr;gap:8px;padding:12px}
-@media(min-width:600px){.fg{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px){.fg{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.fg{grid-template-columns:repeat(4,1fr)}}
 .fc{border-radius:10px;padding:12px;color:#fff}
 .fm-mt{background:linear-gradient(135deg,#b45309,#78350f)}
 .fm-tap{background:linear-gradient(135deg,#0f766e,#065f46)}
-.fm-all{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:19px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
+.fm-lak{background:linear-gradient(135deg,#0d9488,#115e59)}
+.fm-vnd{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:18px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.92;line-height:1.4}
 .hide{display:none!important}
 @media print{.tabs,.acts,.bgrp,.baddRow,.bdel,.breset,.ca-col{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
 </style>
@@ -65,7 +71,7 @@ td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;f
 <body>
 <header>
   <div class="htop">
-    <div class="brand"><div class="bico">🪵</div><div><h1>Sổ Mua Củi</h1><p>Mai Tiêu: 500,000 • Củi Tạp: 200,000 • Tự sửa khi chênh giá</p></div></div>
+    <div class="brand"><div class="bico">🪵</div><div><h1>Sổ Mua Củi</h1><p>Mai Tiêu: 500,000 • Củi Tạp: 200,000 • Mặc định LAK (đổi được VND)</p></div></div>
   </div>
   <div class="tabs">
     <button id="tMT" class="active-mt" onclick="sw('mt')">🌳 Củi Mai Tiêu (500,000)</button>
@@ -83,44 +89,45 @@ td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;f
 <div class="wrap">
   <section class="card" id="sMT">
     <div class="ch">
-      <div><h2>Bảng Mua Củi Mai Tiêu</h2><p>Đơn giá mặc định <b>500,000</b> — nếu giá chênh thì gõ thẳng vào ô Đơn giá. Bấm <b>+</b> để thêm dòng cùng ngày.</p></div>
+      <div><h2>Bảng Mua Củi Mai Tiêu</h2><p>Đơn giá mặc định <b>500,000</b> • Đơn vị mặc định <b>LAK</b> (chọn được <b>VND</b>). Bấm <b>+</b> để thêm dòng cùng ngày.</p></div>
       <div class="bgrp">
         <button class="baddTop" onclick="addR('mt')">+ Thêm dòng</button>
         <button class="bclr" onclick="clr('mt')">Xóa trắng</button>
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-mt">Số lượng</th><th class="t2-mt">Đơn giá (mặc định 500,000)</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-mt">Số lượng</th><th class="t2-mt">Đơn giá (mặc định 500,000)</th><th class="t3">Tiền tệ</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bMT"></tbody>
     </table></div>
   </section>
 
   <section class="card hide" id="sTAP">
     <div class="ch">
-      <div><h2>Bảng Mua Củi Tạp</h2><p>Đơn giá mặc định <b>200,000</b> — nếu giá chênh thì gõ thẳng vào ô Đơn giá. Bấm <b>+</b> để thêm dòng cùng ngày.</p></div>
+      <div><h2>Bảng Mua Củi Tạp</h2><p>Đơn giá mặc định <b>200,000</b> • Đơn vị mặc định <b>LAK</b> (chọn được <b>VND</b>). Bấm <b>+</b> để thêm dòng cùng ngày.</p></div>
       <div class="bgrp">
         <button class="baddTop tap" onclick="addR('tap')">+ Thêm dòng</button>
         <button class="bclr" onclick="clr('tap')">Xóa trắng</button>
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-tap">Số lượng</th><th class="t2-tap">Đơn giá (mặc định 200,000)</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-tap">Số lượng</th><th class="t2-tap">Đơn giá (mặc định 200,000)</th><th class="t3">Tiền tệ</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bTAP"></tbody>
     </table></div>
   </section>
 
   <section class="card">
-    <div class="ch"><div><h2>📊 Tổng Hợp Mua Củi</h2><p>Tự động cộng từ cả 2 bảng Củi Mai Tiêu và Củi Tạp</p></div></div>
+    <div class="ch"><div><h2>📊 Tổng Hợp Mua Củi</h2><p>Tách riêng theo loại củi và đơn vị tiền (LAK / VND)</p></div></div>
     <div class="fg">
-      <div class="fc fm-mt"><div class="ft">CỦI MAI TIÊU</div><div class="fm" id="mtTot">0</div><div class="fd" id="mtCnt">0 chuyến • SL: 0</div></div>
-      <div class="fc fm-tap"><div class="ft">CỦI TẠP</div><div class="fm" id="tapTot">0</div><div class="fd" id="tapCnt">0 chuyến • SL: 0</div></div>
-      <div class="fc fm-all"><div class="ft">TỔNG CỘNG TIỀN CỦI</div><div class="fm" id="allTot">0</div><div class="fd" id="allCnt">Tổng cộng 0 chuyến</div></div>
+      <div class="fc fm-mt"><div class="ft">CỦI MAI TIÊU</div><div class="fm" id="mtLak">0 LAK</div><div class="fd" id="mtSub">0 VND • 0 chuyến (SL: 0)</div></div>
+      <div class="fc fm-tap"><div class="ft">CỦI TẠP</div><div class="fm" id="tapLak">0 LAK</div><div class="fd" id="tapSub">0 VND • 0 chuyến (SL: 0)</div></div>
+      <div class="fc fm-lak"><div class="ft">TỔNG CHI CỦI (LAK)</div><div class="fm" id="allLak">0 LAK</div><div class="fd" id="allLakCnt">0 chuyến tính bằng LAK</div></div>
+      <div class="fc fm-vnd"><div class="ft">TỔNG CHI CỦI (VND)</div><div class="fm" id="allVnd">0 VND</div><div class="fd" id="allVndCnt">0 chuyến tính bằng VND</div></div>
     </div>
   </section>
 </div>
 
 <script>
-const KEY='so_mua_cui_v2',$=id=>document.getElementById(id);
+const KEY='so_mua_cui_v3',$=id=>document.getElementById(id);
 const DEF_PRICE={mt:500000,tap:200000};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const pNum=v=>{let s=String(v||'').replace(/[^\d]/g,'');return s?parseInt(s,10):0};
@@ -128,7 +135,7 @@ const pQty=v=>{let s=String(v||'').replace(',','.').replace(/[^\d.]/g,'');let n=
 const fM=n=>Math.round(n||0).toLocaleString('en-US');
 const esc=s=>String(s||'').replace(/"/g,'&quot;');
 
-function mkRow(tp,d){return{d:d||'',q:'',p:fM(DEF_PRICE[tp]),n:''}}
+function mkRow(tp,d,cur){return{d:d||'',q:'',p:fM(DEF_PRICE[tp]),cur:cur||'LAK',n:''}}
 function mkList(tp){let a=[];for(let i=0;i<10;i++)a.push(mkRow(tp));return a}
 let D={mt:mkList('mt'),tap:mkList('tap')};
 
@@ -153,17 +160,19 @@ function normList(arr,tp){
   if(!Array.isArray(arr)||!arr.length)return mkList(tp);
   return arr.map(o=>{
     let pr=pNum(o.p);
+    let c=(o.cur==='VND'||o.cur==='vnd')?'VND':'LAK';
     return{
       d:normDate(o.d),
       q:o.q!==undefined?String(o.q):'',
       p:fM(pr>0?pr:DEF_PRICE[tp]),
+      cur:c,
       n:o.n||''
     };
   });
 }
 
 function load(){
-  let raw=localStorage.getItem(KEY)||localStorage.getItem('so_mua_cui_v1');
+  let raw=localStorage.getItem(KEY)||localStorage.getItem('so_mua_cui_v2')||localStorage.getItem('so_mua_cui_v1');
   if(raw){
     try{
       let x=JSON.parse(raw);
@@ -182,13 +191,15 @@ function rTb(tp){
     let pr=pNum(x.p);
     if(pr<=0)pr=defP;
     let isCustom=pr!==defP;
+    let cur=x.cur==='VND'?'VND':'LAK';
     let tot=q>0?q*pr:0;
     h+=`<tr>`+
       `<td class="st">${i+1}</td>`+
       `<td class="cd"><input type="date" value="${esc(x.d)}" onchange="u('${tp}',${i},'d',this.value)"/></td>`+
       `<td class="cq"><input type="number" step="any" inputmode="decimal" placeholder="0" value="${esc(x.q)}" oninput="uQty('${tp}',${i},this)"/></td>`+
       `<td class="cp"><div class="pwrap"><input type="text" inputmode="numeric" class="${isCustom?'is-custom':''}" value="${fM(pr)}" oninput="uPrice('${tp}',${i},this)" title="Đơn giá mặc định ${fM(defP)}"/>${isCustom?`<button class="breset" title="Đặt lại giá mặc định ${fM(defP)}" onclick="rstP('${tp}',${i})">↺</button>`:''}</div></td>`+
-      `<td class="ct" id="tot_${tp}_${i}">${tot>0?fM(tot):'0'}</td>`+
+      `<td class="ccur"><select class="${cur==='VND'?'cur-vnd':'cur-lak'}" onchange="uCur('${tp}',${i},this)"><option value="LAK"${cur==='LAK'?' selected':''}>LAK</option><option value="VND"${cur==='VND'?' selected':''}>VND</option></select></td>`+
+      `<td class="ct" id="tot_${tp}_${i}">${tot>0?fM(tot)+' '+cur:'0 '+cur}</td>`+
       `<td class="cn"><input type="text" placeholder="Ghi chú..." value="${esc(x.n)}" oninput="u('${tp}',${i},'n',this.value)"/></td>`+
       `<td class="ca ca-col"><button class="baddRow" title="Thêm dòng ngay bên dưới cùng ngày" onclick="insAfter('${tp}',${i})">+</button><button class="bdel" onclick="del('${tp}',${i})">Xóa</button></td>`+
     `</tr>`;
@@ -200,11 +211,18 @@ function updRowTot(tp,i){
   let x=D[tp][i];
   let q=pQty(x.q);
   let pr=pNum(x.p)||DEF_PRICE[tp];
+  let cur=x.cur==='VND'?'VND':'LAK';
   let el=$('tot_'+tp+'_'+i);
-  if(el)el.textContent=q>0?fM(q*pr):'0';
+  if(el)el.textContent=(q>0?fM(q*pr):'0')+' '+cur;
 }
 
 function uQty(tp,i,el){D[tp][i].q=el.value;updRowTot(tp,i);save()}
+function uCur(tp,i,el){
+  D[tp][i].cur=el.value==='VND'?'VND':'LAK';
+  el.className=D[tp][i].cur==='VND'?'cur-vnd':'cur-lak';
+  updRowTot(tp,i);
+  save();
+}
 function uPrice(tp,i,el){
   let raw=el.value.replace(/[^\d]/g,'');
   let n=raw?parseInt(raw,10):0;
@@ -220,7 +238,8 @@ function u(tp,i,f,v){D[tp][i][f]=v;save()}
 function addR(tp){D[tp].push(mkRow(tp));rTb(tp);save()}
 function insAfter(tp,i){
   let sameDate=D[tp][i].d||'';
-  D[tp].splice(i+1,0,mkRow(tp,sameDate));
+  let sameCur=D[tp][i].cur||'LAK';
+  D[tp].splice(i+1,0,mkRow(tp,sameDate,sameCur));
   rTb(tp);save();
 }
 function del(tp,i){
@@ -233,15 +252,24 @@ function clr(tp){
   D[tp]=mkList(tp);rTb(tp);save();
 }
 function sum(){
-  let tm=0,cm=0,qm=0,tt=0,ct=0,qt=0;
-  D.mt.forEach(x=>{let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.mt;if(q>0||x.n.trim()||x.d){cm++;qm+=q;tm+=q*pr}});
-  D.tap.forEach(x=>{let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.tap;if(q>0||x.n.trim()||x.d){ct++;qt+=q;tt+=q*pr}});
-  $('mtTot').textContent=fM(tm);
-  $('mtCnt').textContent=`${cm} chuyến • SL: ${Number(qm.toFixed(2))}`;
-  $('tapTot').textContent=fM(tt);
-  $('tapCnt').textContent=`${ct} chuyến • SL: ${Number(qt.toFixed(2))}`;
-  $('allTot').textContent=fM(tm+tt);
-  $('allCnt').textContent=`Tổng cộng ${cm+ct} chuyến`;
+  let mLak=0,mVnd=0,cm=0,qm=0,cmL=0,cmV=0;
+  let tLak=0,tVnd=0,ct=0,qt=0,ctL=0,ctV=0;
+  D.mt.forEach(x=>{
+    let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.mt,c=x.cur==='VND'?'VND':'LAK';
+    if(q>0||x.n.trim()||x.d){cm++;qm+=q;if(c==='VND'){mVnd+=q*pr;if(q>0)cmV++}else{mLak+=q*pr;if(q>0)cmL++}}
+  });
+  D.tap.forEach(x=>{
+    let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.tap,c=x.cur==='VND'?'VND':'LAK';
+    if(q>0||x.n.trim()||x.d){ct++;qt+=q;if(c==='VND'){tVnd+=q*pr;if(q>0)ctV++}else{tLak+=q*pr;if(q>0)ctL++}}
+  });
+  $('mtLak').textContent=fM(mLak)+' LAK';
+  $('mtSub').textContent=`${fM(mVnd)} VND • ${cm} chuyến (SL: ${Number(qm.toFixed(2))})`;
+  $('tapLak').textContent=fM(tLak)+' LAK';
+  $('tapSub').textContent=`${fM(tVnd)} VND • ${ct} chuyến (SL: ${Number(qt.toFixed(2))})`;
+  $('allLak').textContent=fM(mLak+tLak)+' LAK';
+  $('allLakCnt').textContent=`${cmL+ctL} chuyến tính bằng LAK`;
+  $('allVnd').textContent=fM(mVnd+tVnd)+' VND';
+  $('allVndCnt').textContent=`${cmV+ctV} chuyến tính bằng VND`;
 }
 function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function exJ(){
@@ -264,13 +292,13 @@ function imJ(e){
 }
 function exC(){
   let today=new Date().toISOString().slice(0,10);
-  let L=['SO MUA CUI','LoaiCui,STT,Ngay,SoLuong,DonGia,ThanhTien,GhiChu'];
+  let L=['SO MUA CUI','LoaiCui,STT,Ngay,SoLuong,DonGia,DonViTien,ThanhTien,GhiChu'];
   ['mt','tap'].forEach(tp=>{
     let nm=tp=='mt'?'MaiTieu':'CuiTap';
     D[tp].forEach((x,i)=>{
-      let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE[tp];
+      let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE[tp],c=x.cur==='VND'?'VND':'LAK';
       if(x.d||q>0||x.n.trim()){
-        L.push(`${nm},${i+1},"${x.d}",${q},${pr},${Math.round(q*pr)},"${(x.n||'').replace(/"/g,'""')}"`);
+        L.push(`${nm},${i+1},"${x.d}",${q},${pr},${c},${Math.round(q*pr)},"${(x.n||'').replace(/"/g,'""')}"`);
       }
     });
   });
