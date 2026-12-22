@@ -1,32 +1,25 @@
 {
-  "id": "./",
   "name": "Sổ Mua Củi",
   "short_name": "Mua Củi",
-  "description": "Sổ theo dõi mua củi Mai Tiêu và củi Tạp 31 ngày, hỗ trợ chạy offline.",
-  "start_url": "./",
+  "description": "Sổ theo dõi mua củi mai tiêu và củi tạp, có chọn lịch ngày, đơn giá mặc định (500,000 & 200,000) và tùy chọn tự sửa giá khi chênh lệch.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f1f5f9",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23b45309'/%3E%3Cpath d='M48 124l36-56 28 38 18-24 14 42H48z' fill='%23fef3c7'/%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23b45309'/%3E%3Cpath d='M128 330l96-150 75 102 48-64 37 112H128z' fill='%23fef3c7'/%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }

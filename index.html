@@ -6,7 +6,6 @@
 <title>Sổ Mua Củi</title>
 <meta name="theme-color" content="#0f172a"/>
 <link rel="manifest" href="./manifest.json"/>
-<link rel="apple-touch-icon" href="./icon-192.png"/>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:24px}
@@ -16,52 +15,61 @@ header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:
 .bico{width:34px;height:34px;border-radius:8px;background:#b45309;display:flex;align-items:center;justify-content:center;font-size:18px}
 .brand h1{margin:0;font-size:15px}
 .brand p{margin:2px 0 0;font-size:11px;color:#94a3b8}
-input[type=month]{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 8px;border-radius:8px;font-size:13px;color-scheme:dark}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .tabs button{border:0;border-radius:8px;padding:9px;font-size:13px;font-weight:700;background:#1e293b;color:#cbd5e1;cursor:pointer}
-.tabs button.active{background:#f59e0b;color:#0f172a}
+.tabs button.active-mt{background:#b45309;color:#fff}
+.tabs button.active-tap{background:#0f766e;color:#fff}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.acts button{border:0;border-radius:7px;padding:7px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
+.acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
 .be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
 .wrap{padding:10px;max-width:1100px;margin:auto}
 .card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
-.ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0}
+.ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
 .ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
-.bclr{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.bgrp{display:flex;gap:6px}
+.baddTop{background:#b45309;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.baddTop.tap{background:#0f766e}
+.bclr{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 th,td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:5px 4px;text-align:center;vertical-align:middle}
 th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7px 5px;white-space:nowrap}
-.t1{background:#0f172a}.t2{background:#1e3a8a}.t3{background:#b45309}.t4{background:#9f1239}.t5{background:#334155}.t6{background:#065f46}.t7{background:#475569}.t8{background:#c2410c}
-.st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:44px;border-right:2px solid #cbd5e1}
+.t1{background:#0f172a}.t2-mt{background:#b45309}.t2-tap{background:#0f766e}.t3{background:#334155}.t4{background:#9f1239}
+.st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:34px;border-right:2px solid #cbd5e1}
 thead .st{z-index:15}
 tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
-td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;text-align:center;background:#fff}
-.cw{min-width:125px}.cw input,.cg input{text-align:left;font-weight:400}.cn{min-width:78px}.co{min-width:98px}.cc{min-width:74px}.ct{min-width:102px;font-weight:800;color:#065f46;text-align:right;padding-right:6px}.cg{min-width:125px}.ca{min-width:58px}
-.badd{background:#ffedd5;color:#c2410c;border:1px solid #fdba74;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
+td input{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;background:#fff}
+.cd{min-width:138px}
+.cd input{text-align:center;padding:6px 4px;font-size:13px}
+.cq{min-width:74px}.cq input{text-align:center}
+.cp{min-width:118px}.cp input{text-align:right;padding-right:8px}
+.cp input.is-custom{border-color:#d97706;background:#fffbeb;color:#92400e}
+.ct{min-width:118px;font-weight:800;text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap}
+.cn{min-width:140px}.cn input{text-align:left;font-weight:500}
+.ca{min-width:92px;white-space:nowrap}
+.baddRow{background:#dcfce7;color:#15803d;border:1px solid #86efac;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer;margin-right:4px}
 .bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
-.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
-@media(min-width:640px){.sg{grid-template-columns:repeat(4,1fr)}.fg{grid-template-columns:1fr 1fr!important}}
-.sb{border-radius:9px;padding:9px;border:1px solid #e2e8f0;background:#f8fafc}
-.sb.a{background:#fffbeb;border-color:#fde68a}.sb.b{background:#eff6ff;border-color:#bfdbfe}.sb.g{background:#ecfdf5;border-color:#a7f3d0}.sb.r{background:#fff1f2;border-color:#fecdd3}
-.sl{font-size:11px;color:#64748b;font-weight:700}.sv{font-size:16px;font-weight:800;margin-top:3px}
-.fg{display:grid;grid-template-columns:1fr;gap:8px;padding:0 10px 12px}
-.fc{border-radius:10px;padding:11px;color:#fff}
-.fl{background:linear-gradient(135deg,#0f766e,#065f46)}.fv{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
-.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:20px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
+.pwrap{display:flex;align-items:center;gap:4px}
+.breset{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;border-radius:5px;padding:4px 5px;font-size:10px;font-weight:700;cursor:pointer;flex-shrink:0}
+.fg{display:grid;grid-template-columns:1fr;gap:8px;padding:12px}
+@media(min-width:600px){.fg{grid-template-columns:repeat(3,1fr)}}
+.fc{border-radius:10px;padding:12px;color:#fff}
+.fm-mt{background:linear-gradient(135deg,#b45309,#78350f)}
+.fm-tap{background:linear-gradient(135deg,#0f766e,#065f46)}
+.fm-all{background:linear-gradient(135deg,#1e293b,#0f172a)}
+.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:19px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
 .hide{display:none!important}
-@media print{.tabs,.acts,.bclr,.badd,.bdel{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
+@media print{.tabs,.acts,.bgrp,.baddRow,.bdel,.breset,.ca-col{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
 </style>
 </head>
 <body>
 <header>
   <div class="htop">
-    <div class="brand"><div class="bico">🪵</div><div><h1>Sổ Mua Củi</h1><p>Củi Mai Tiêu & Củi Tạp • Bảng 31 ngày offline</p></div></div>
-    <input type="month" id="mp"/>
+    <div class="brand"><div class="bico">🪵</div><div><h1>Sổ Mua Củi</h1><p>Mai Tiêu: 500,000 • Củi Tạp: 200,000 • Tự sửa khi chênh giá</p></div></div>
   </div>
   <div class="tabs">
-    <button id="tMT" class="active" onclick="sw('mt')">🌲 Củi Mai Tiêu</button>
-    <button id="tT" onclick="sw('t')">🪵 Củi Tạp</button>
+    <button id="tMT" class="active-mt" onclick="sw('mt')">🌳 Củi Mai Tiêu (500,000)</button>
+    <button id="tTAP" onclick="sw('tap')">🌿 Củi Tạp (200,000)</button>
   </div>
   <div class="acts">
     <button class="be" onclick="exJ()">📤 Xuất JSON</button>
@@ -71,60 +79,204 @@ td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-ra
     <input type="file" id="imp" accept=".json" class="hide" onchange="imJ(event)"/>
   </div>
 </header>
+
 <div class="wrap">
   <section class="card" id="sMT">
-    <div class="ch"><div><h2 id="hMT">Bảng Củi Mai Tiêu</h2><p>Hỗ trợ số khối thập phân (VD: 4,5). Bấm + để thêm xe trong ngày.</p></div><button class="bclr" onclick="clr('mt')">Xóa trắng</button></div>
+    <div class="ch">
+      <div><h2>Bảng Mua Củi Mai Tiêu</h2><p>Đơn giá mặc định <b>500,000</b> — nếu giá chênh thì gõ thẳng vào ô Đơn giá. Bấm <b>+</b> để thêm dòng cùng ngày.</p></div>
+      <div class="bgrp">
+        <button class="baddTop" onclick="addR('mt')">+ Thêm dòng</button>
+        <button class="bclr" onclick="clr('mt')">Xóa trắng</button>
+      </div>
+    </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">Ngày</th><th class="t2">Tên người bán</th><th class="t3">Số khối</th><th class="t4">Đơn giá</th><th class="t5">Loại tiền</th><th class="t6">Thành tiền</th><th class="t7">Ghi chú</th><th class="t8">Thêm</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-mt">Số lượng</th><th class="t2-mt">Đơn giá (mặc định 500,000)</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bMT"></tbody>
     </table></div>
   </section>
-  <section class="card hide" id="sT">
-    <div class="ch"><div><h2 id="hT">Bảng Củi Tạp</h2><p>Hỗ trợ số khối thập phân (VD: 4,5). Bấm + để thêm xe trong ngày.</p></div><button class="bclr" onclick="clr('t')">Xóa trắng</button></div>
+
+  <section class="card hide" id="sTAP">
+    <div class="ch">
+      <div><h2>Bảng Mua Củi Tạp</h2><p>Đơn giá mặc định <b>200,000</b> — nếu giá chênh thì gõ thẳng vào ô Đơn giá. Bấm <b>+</b> để thêm dòng cùng ngày.</p></div>
+      <div class="bgrp">
+        <button class="baddTop tap" onclick="addR('tap')">+ Thêm dòng</button>
+        <button class="bclr" onclick="clr('tap')">Xóa trắng</button>
+      </div>
+    </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">Ngày</th><th class="t2">Tên người bán</th><th class="t3">Số khối</th><th class="t4">Đơn giá</th><th class="t5">Loại tiền</th><th class="t6">Thành tiền</th><th class="t7">Ghi chú</th><th class="t8">Thêm</th></tr></thead>
-      <tbody id="bT"></tbody>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-tap">Số lượng</th><th class="t2-tap">Đơn giá (mặc định 200,000)</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
+      <tbody id="bTAP"></tbody>
     </table></div>
   </section>
+
   <section class="card">
-    <div class="ch"><div><h2>📊 Thống Kê Tổng Hợp Tháng</h2><p>Tách riêng Củi Mai Tiêu, Củi Tạp và 2 quỹ LAK / VND</p></div></div>
-    <div class="sg">
-      <div class="sb a"><div class="sl">Khối Mai Tiêu</div><div class="sv" id="kMT">0 khối</div></div>
-      <div class="sb b"><div class="sl">Khối Củi Tạp</div><div class="sv" id="kT">0 khối</div></div>
-      <div class="sb g"><div class="sl">Tổng số khối</div><div class="sv" id="kAll">0 khối</div></div>
-      <div class="sb r"><div class="sl">Số lượt/xe mua</div><div class="sv" id="cXe">0 xe</div></div>
-    </div>
+    <div class="ch"><div><h2>📊 Tổng Hợp Mua Củi</h2><p>Tự động cộng từ cả 2 bảng Củi Mai Tiêu và Củi Tạp</p></div></div>
     <div class="fg">
-      <div class="fc fl"><div class="ft">QUỸ LAK (Kíp Lào)</div><div class="fm" id="lTot">0 LAK</div><div class="fd" id="lDet">Mai Tiêu: 0 • Củi Tạp: 0</div></div>
-      <div class="fc fv"><div class="ft">QUỸ VND (Việt Nam Đồng)</div><div class="fm" id="vTot">0 VND</div><div class="fd" id="vDet">Mai Tiêu: 0 • Củi Tạp: 0</div></div>
+      <div class="fc fm-mt"><div class="ft">CỦI MAI TIÊU</div><div class="fm" id="mtTot">0</div><div class="fd" id="mtCnt">0 chuyến • SL: 0</div></div>
+      <div class="fc fm-tap"><div class="ft">CỦI TẠP</div><div class="fm" id="tapTot">0</div><div class="fd" id="tapCnt">0 chuyến • SL: 0</div></div>
+      <div class="fc fm-all"><div class="ft">TỔNG CỘNG TIỀN CỦI</div><div class="fm" id="allTot">0</div><div class="fd" id="allCnt">Tổng cộng 0 chuyến</div></div>
     </div>
   </section>
 </div>
+
 <script>
-const PK='mua_cui_v1_',$=id=>document.getElementById(id);
+const KEY='so_mua_cui_v2',$=id=>document.getElementById(id);
+const DEF_PRICE={mt:500000,tap:200000};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-const pN=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
-const fM=n=>Math.round(n||0).toLocaleString('en-US'),fD=n=>(Math.round((n||0)*100)/100).toString().replace('.',',');
+const pNum=v=>{let s=String(v||'').replace(/[^\d]/g,'');return s?parseInt(s,10):0};
+const pQty=v=>{let s=String(v||'').replace(',','.').replace(/[^\d.]/g,'');let n=parseFloat(s);return isNaN(n)?0:n};
+const fM=n=>Math.round(n||0).toLocaleString('en-US');
 const esc=s=>String(s||'').replace(/"/g,'&quot;');
-const now=new Date(),defM=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-let cur=defM,D=empty();$('mp').value=defM;
-function row(){return{s:'',k:'',p:'',cur:'LAK',note:''}}
-function empty(){let mt={},t={};for(let d=1;d<=31;d++){mt[d]=[row()];t[d]=[row()]}return{month:cur,mt,t}}
-function load(m){cur=m;D=empty();let raw=localStorage.getItem(PK+m);if(raw)try{let x=JSON.parse(raw);['mt','t'].forEach(tp=>{for(let d=1;d<=31;d++)if(Array.isArray(x[tp]?.[d])&&x[tp][d].length)D[tp][d]=x[tp][d]})}catch(e){}let[y,mo]=m.split('-');$('hMT').textContent=`Bảng Củi Mai Tiêu (${mo}/${y})`;$('hT').textContent=`Bảng Củi Tạp (${mo}/${y})`;rTb('mt');rTb('t');sum()}
-function save(){localStorage.setItem(PK+cur,JSON.stringify(D));sum()}
-function sw(tp){let isM=tp=='mt';$('sMT').classList.toggle('hide',!isM);$('sT').classList.toggle('hide',isM);$('tMT').classList.toggle('active',isM);$('tT').classList.toggle('active',!isM)}
-function rTb(tp){let h='';for(let d=1;d<=31;d++){D[tp][d].forEach((x,i)=>{let tt=pN(x.k)*pN(x.p);h+=`<tr><td class="st">${i?'':String(d).padStart(2,'0')}</td><td class="cw"><input type="text" placeholder="Tên người bán" value="${esc(x.s)}" oninput="u(${d},${i},'${tp}','s',this.value)"/></td><td class="cn"><input type="text" inputmode="decimal" placeholder="0" value="${esc(x.k)}" oninput="u(${d},${i},'${tp}','k',this.value)"/></td><td class="co"><input type="text" inputmode="numeric" placeholder="0" value="${esc(x.p)}" oninput="u(${d},${i},'${tp}','p',this.value)"/></td><td class="cc"><select onchange="u(${d},${i},'${tp}','cur',this.value)"><option value="LAK"${x.cur=='LAK'?' selected':''}>LAK</option><option value="VND"${x.cur=='VND'?' selected':''}>VND</option></select></td><td class="ct" id="tt_${tp}_${d}_${i}">${tt>0?fM(tt):0}</td><td class="cg"><input type="text" placeholder="..." value="${esc(x.note)}" oninput="u(${d},${i},'${tp}','note',this.value)"/></td><td class="ca">${i?`<button class="bdel" onclick="del('${tp}',${d},${i})">Xóa</button>`:`<button class="badd" onclick="add('${tp}',${d})">+</button>`}</td></tr>`})}$(tp=='mt'?'bMT':'bT').innerHTML=h}
-function u(d,i,tp,f,v){D[tp][d][i][f]=v;let x=D[tp][d][i],tt=pN(x.k)*pN(x.p),el=$(`tt_${tp}_${d}_${i}`);if(el)el.textContent=tt>0?fM(tt):0;save()}
-function add(tp,d){D[tp][d].push(row());rTb(tp);save()}
-function del(tp,d,i){D[tp][d].splice(i,1);rTb(tp);save()}
-function clr(tp){let nm=tp=='mt'?'Củi Mai Tiêu':'Củi Tạp';if(!confirm(`Xóa trắng ${nm} tháng ${cur}?`))return;for(let d=1;d<=31;d++)D[tp][d]=[row()];rTb(tp);save()}
-function sum(){let km=0,kt=0,xe=0,lm=0,lt=0,vm=0,vt=0;['mt','t'].forEach(tp=>{for(let d=1;d<=31;d++)D[tp][d].forEach(x=>{let k=pN(x.k),p=pN(x.p),tt=k*p;if(k>0||tt>0||x.s.trim())xe++;if(tp=='mt'){km+=k;x.cur=='VND'?vm+=tt:lm+=tt}else{kt+=k;x.cur=='VND'?vt+=tt:lt+=tt}})});$('kMT').textContent=fD(km)+' khối';$('kT').textContent=fD(kt)+' khối';$('kAll').textContent=fD(km+kt)+' khối';$('cXe').textContent=xe+' xe';$('lTot').textContent=fM(lm+lt)+' LAK';$('lDet').textContent=`Mai Tiêu: ${fM(lm)} • Củi Tạp: ${fM(lt)}`;$('vTot').textContent=fM(vm+vt)+' VND';$('vDet').textContent=`Mai Tiêu: ${fM(vm)} • Củi Tạp: ${fM(vt)}`}
+
+function mkRow(tp,d){return{d:d||'',q:'',p:fM(DEF_PRICE[tp]),n:''}}
+function mkList(tp){let a=[];for(let i=0;i<10;i++)a.push(mkRow(tp));return a}
+let D={mt:mkList('mt'),tap:mkList('tap')};
+
+function sw(tp){
+  let isMT=tp=='mt';
+  $('sMT').classList.toggle('hide',!isMT);
+  $('sTAP').classList.toggle('hide',isMT);
+  $('tMT').className=isMT?'active-mt':'';
+  $('tTAP').className=!isMT?'active-tap':'';
+}
+
+function normDate(s){
+  if(!s)return'';
+  s=String(s).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return'';
+}
+
+function normList(arr,tp){
+  if(!Array.isArray(arr)||!arr.length)return mkList(tp);
+  return arr.map(o=>{
+    let pr=pNum(o.p);
+    return{
+      d:normDate(o.d),
+      q:o.q!==undefined?String(o.q):'',
+      p:fM(pr>0?pr:DEF_PRICE[tp]),
+      n:o.n||''
+    };
+  });
+}
+
+function load(){
+  let raw=localStorage.getItem(KEY)||localStorage.getItem('so_mua_cui_v1');
+  if(raw){
+    try{
+      let x=JSON.parse(raw);
+      D={mt:normList(x.mt,'mt'),tap:normList(x.tap,'tap')};
+    }catch(e){D={mt:mkList('mt'),tap:mkList('tap')}}
+  }
+  rTb('mt');rTb('tap');sum();
+}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(D));sum()}
+
+function rTb(tp){
+  let h='',defP=DEF_PRICE[tp];
+  D[tp].forEach((x,i)=>{
+    let q=pQty(x.q);
+    let pr=pNum(x.p);
+    if(pr<=0)pr=defP;
+    let isCustom=pr!==defP;
+    let tot=q>0?q*pr:0;
+    h+=`<tr>`+
+      `<td class="st">${i+1}</td>`+
+      `<td class="cd"><input type="date" value="${esc(x.d)}" onchange="u('${tp}',${i},'d',this.value)"/></td>`+
+      `<td class="cq"><input type="number" step="any" inputmode="decimal" placeholder="0" value="${esc(x.q)}" oninput="uQty('${tp}',${i},this)"/></td>`+
+      `<td class="cp"><div class="pwrap"><input type="text" inputmode="numeric" class="${isCustom?'is-custom':''}" value="${fM(pr)}" oninput="uPrice('${tp}',${i},this)" title="Đơn giá mặc định ${fM(defP)}"/>${isCustom?`<button class="breset" title="Đặt lại giá mặc định ${fM(defP)}" onclick="rstP('${tp}',${i})">↺</button>`:''}</div></td>`+
+      `<td class="ct" id="tot_${tp}_${i}">${tot>0?fM(tot):'0'}</td>`+
+      `<td class="cn"><input type="text" placeholder="Ghi chú..." value="${esc(x.n)}" oninput="u('${tp}',${i},'n',this.value)"/></td>`+
+      `<td class="ca ca-col"><button class="baddRow" title="Thêm dòng ngay bên dưới cùng ngày" onclick="insAfter('${tp}',${i})">+</button><button class="bdel" onclick="del('${tp}',${i})">Xóa</button></td>`+
+    `</tr>`;
+  });
+  $(tp=='mt'?'bMT':'bTAP').innerHTML=h;
+}
+
+function updRowTot(tp,i){
+  let x=D[tp][i];
+  let q=pQty(x.q);
+  let pr=pNum(x.p)||DEF_PRICE[tp];
+  let el=$('tot_'+tp+'_'+i);
+  if(el)el.textContent=q>0?fM(q*pr):'0';
+}
+
+function uQty(tp,i,el){D[tp][i].q=el.value;updRowTot(tp,i);save()}
+function uPrice(tp,i,el){
+  let raw=el.value.replace(/[^\d]/g,'');
+  let n=raw?parseInt(raw,10):0;
+  let fmt=n>0?n.toLocaleString('en-US'):'';
+  el.value=fmt;
+  D[tp][i].p=fmt;
+  el.classList.toggle('is-custom',n>0&&n!==DEF_PRICE[tp]);
+  updRowTot(tp,i);
+  save();
+}
+function rstP(tp,i){D[tp][i].p=fM(DEF_PRICE[tp]);rTb(tp);save()}
+function u(tp,i,f,v){D[tp][i][f]=v;save()}
+function addR(tp){D[tp].push(mkRow(tp));rTb(tp);save()}
+function insAfter(tp,i){
+  let sameDate=D[tp][i].d||'';
+  D[tp].splice(i+1,0,mkRow(tp,sameDate));
+  rTb(tp);save();
+}
+function del(tp,i){
+  if(D[tp].length<=1){D[tp][0]=mkRow(tp)}else{D[tp].splice(i,1)}
+  rTb(tp);save();
+}
+function clr(tp){
+  let nm=tp=='mt'?'Củi Mai Tiêu':'Củi Tạp';
+  if(!confirm(`Xóa trắng toàn bộ mục ${nm}?`))return;
+  D[tp]=mkList(tp);rTb(tp);save();
+}
+function sum(){
+  let tm=0,cm=0,qm=0,tt=0,ct=0,qt=0;
+  D.mt.forEach(x=>{let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.mt;if(q>0||x.n.trim()||x.d){cm++;qm+=q;tm+=q*pr}});
+  D.tap.forEach(x=>{let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.tap;if(q>0||x.n.trim()||x.d){ct++;qt+=q;tt+=q*pr}});
+  $('mtTot').textContent=fM(tm);
+  $('mtCnt').textContent=`${cm} chuyến • SL: ${Number(qm.toFixed(2))}`;
+  $('tapTot').textContent=fM(tt);
+  $('tapCnt').textContent=`${ct} chuyến • SL: ${Number(qt.toFixed(2))}`;
+  $('allTot').textContent=fM(tm+tt);
+  $('allCnt').textContent=`Tổng cộng ${cm+ct} chuyến`;
+}
 function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function exJ(){dl(JSON.stringify(D,null,2),`mua_cui_${cur}.json`,'application/json')}
-function imJ(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=ev=>{try{let x=JSON.parse(ev.target.result);if(x.mt&&x.t){if(x.month){cur=x.month;$('mp').value=cur}D=x;save();load(cur);alert('Nhập thành công!')}else alert('File sai định dạng!')}catch(err){alert('Không đọc được file!')}};rd.readAsText(f);e.target.value=''}
-function exC(){let L=['SO MUA CUI '+cur,'Loai,Ngay,NguoiBan,SoKhoi,DonGia,Tien,ThanhTien,GhiChu'];['mt','t'].forEach(tp=>{let nm=tp=='mt'?'Mai Tieu':'Cui Tap';for(let d=1;d<=31;d++)D[tp][d].forEach(x=>{let k=pN(x.k),p=pN(x.p);if(k>0||p>0||x.s.trim())L.push(`${nm},${d},"${(x.s||'').replace(/"/g,'""')}","${x.k}","${x.p}",${x.cur},${Math.round(k*p)},"${(x.note||'').replace(/"/g,'""')}"`)})});dl('\uFEFF'+L.join('\n'),`mua_cui_${cur}.csv`,'text/csv;charset=utf-8;')}
-$('mp').onchange=e=>{if(e.target.value)load(e.target.value)};
-load(defM);
+function exJ(){
+  let today=new Date().toISOString().slice(0,10);
+  dl(JSON.stringify(D,null,2),`so_mua_cui_${today}.json`,'application/json');
+}
+function imJ(e){
+  let f=e.target.files[0];if(!f)return;
+  let rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      let x=JSON.parse(ev.target.result);
+      if(x.mt||x.tap){
+        D={mt:normList(x.mt,'mt'),tap:normList(x.tap,'tap')};
+        save();rTb('mt');rTb('tap');alert('Nhập thành công!');
+      }else alert('File sai định dạng!');
+    }catch(err){alert('Không đọc được file!')}
+  };
+  rd.readAsText(f);e.target.value='';
+}
+function exC(){
+  let today=new Date().toISOString().slice(0,10);
+  let L=['SO MUA CUI','LoaiCui,STT,Ngay,SoLuong,DonGia,ThanhTien,GhiChu'];
+  ['mt','tap'].forEach(tp=>{
+    let nm=tp=='mt'?'MaiTieu':'CuiTap';
+    D[tp].forEach((x,i)=>{
+      let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE[tp];
+      if(x.d||q>0||x.n.trim()){
+        L.push(`${nm},${i+1},"${x.d}",${q},${pr},${Math.round(q*pr)},"${(x.n||'').replace(/"/g,'""')}"`);
+      }
+    });
+  });
+  dl('\uFEFF'+L.join('\n'),`so_mua_cui_${today}.csv`,'text/csv;charset=utf-8;');
+}
+load();
 </script>
 </body>
 </html>
