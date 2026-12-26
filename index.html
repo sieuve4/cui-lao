@@ -271,7 +271,24 @@ function sum(){
   $('allVnd').textContent=fM(mVnd+tVnd)+' VND';
   $('allVndCnt').textContent=`${cmV+ctV} chuyến tính bằng VND`;
 }
-function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+async function dl(txt,name,type){
+  const cap=window.Capacitor;
+  if(cap&&cap.isNativePlatform&&cap.isNativePlatform()){
+    try{
+      const{Filesystem,Share}=cap.Plugins;
+      const res=await Filesystem.writeFile({path:name,data:txt,directory:'DOCUMENTS',encoding:'utf8'});
+      if(Share&&Share.share){
+        await Share.share({title:name,url:res.uri,dialogTitle:'Lưu hoặc chia sẻ '+name});
+      }else{
+        alert('Đã lưu file vào Documents/'+name);
+      }
+    }catch(e){
+      alert('Lỗi xuất file: '+(e.message||e));
+    }
+    return;
+  }
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
 function exJ(){
   let today=new Date().toISOString().slice(0,10);
   dl(JSON.stringify(D,null,2),`so_mua_cui_${today}.json`,'application/json');
