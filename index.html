@@ -22,7 +22,7 @@ header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
 .be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
-.wrap{padding:10px;max-width:1180px;margin:auto}
+.wrap{padding:10px;max-width:1280px;margin:auto}
 .card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
 .ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
 .ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
@@ -41,6 +41,7 @@ tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
 td input,td select{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;background:#fff}
 .cd{min-width:138px}
 .cd input{text-align:center;padding:6px 4px;font-size:13px}
+.cs{min-width:138px}.cs input{text-align:left;font-weight:600}
 .cq{min-width:74px}.cq input{text-align:center}
 .cp{min-width:124px}.cp input{text-align:right;padding-right:8px}
 .cp input.is-custom{border-color:#d97706;background:#fffbeb;color:#92400e}
@@ -96,7 +97,7 @@ td input,td select{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-ra
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-mt">Số lượng</th><th class="t2-mt">Đơn giá (mặc định 500,000)</th><th class="t3">Tiền tệ</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t1">Tên người bán</th><th class="t2-mt">Số lượng</th><th class="t2-mt">Đơn giá (mặc định 500,000)</th><th class="t3">Tiền tệ</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bMT"></tbody>
     </table></div>
   </section>
@@ -110,7 +111,7 @@ td input,td select{width:100%;padding:7px 6px;border:1px solid #cbd5e1;border-ra
       </div>
     </div>
     <div class="tw"><table>
-      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t2-tap">Số lượng</th><th class="t2-tap">Đơn giá (mặc định 200,000)</th><th class="t3">Tiền tệ</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
+      <thead><tr><th class="t1 st">#</th><th class="t1">Ngày/Tháng/Năm</th><th class="t1">Tên người bán</th><th class="t2-tap">Số lượng</th><th class="t2-tap">Đơn giá (mặc định 200,000)</th><th class="t3">Tiền tệ</th><th class="t3">Thành tiền</th><th class="t3">Ghi chú</th><th class="t4 ca-col">Thêm / Xóa</th></tr></thead>
       <tbody id="bTAP"></tbody>
     </table></div>
   </section>
@@ -135,7 +136,7 @@ const pQty=v=>{let s=String(v||'').replace(',','.').replace(/[^\d.]/g,'');let n=
 const fM=n=>Math.round(n||0).toLocaleString('en-US');
 const esc=s=>String(s||'').replace(/"/g,'&quot;');
 
-function mkRow(tp,d,cur){return{d:d||'',q:'',p:fM(DEF_PRICE[tp]),cur:cur||'LAK',n:''}}
+function mkRow(tp,d,cur){return{d:d||'',seller:'',q:'',p:fM(DEF_PRICE[tp]),cur:cur||'LAK',n:''}}
 function mkList(tp){let a=[];for(let i=0;i<10;i++)a.push(mkRow(tp));return a}
 let D={mt:mkList('mt'),tap:mkList('tap')};
 
@@ -163,6 +164,7 @@ function normList(arr,tp){
     let c=(o.cur==='VND'||o.cur==='vnd')?'VND':'LAK';
     return{
       d:normDate(o.d),
+      seller:o.seller||o.nguoiBan||o.name||'',
       q:o.q!==undefined?String(o.q):'',
       p:fM(pr>0?pr:DEF_PRICE[tp]),
       cur:c,
@@ -196,6 +198,7 @@ function rTb(tp){
     h+=`<tr>`+
       `<td class="st">${i+1}</td>`+
       `<td class="cd"><input type="date" value="${esc(x.d)}" onchange="u('${tp}',${i},'d',this.value)"/></td>`+
+      `<td class="cs"><input type="text" placeholder="Tên người bán..." value="${esc(x.seller)}" oninput="u('${tp}',${i},'seller',this.value)"/></td>`+
       `<td class="cq"><input type="number" step="any" inputmode="decimal" placeholder="0" value="${esc(x.q)}" oninput="uQty('${tp}',${i},this)"/></td>`+
       `<td class="cp"><div class="pwrap"><input type="text" inputmode="numeric" class="${isCustom?'is-custom':''}" value="${fM(pr)}" oninput="uPrice('${tp}',${i},this)" title="Đơn giá mặc định ${fM(defP)}"/>${isCustom?`<button class="breset" title="Đặt lại giá mặc định ${fM(defP)}" onclick="rstP('${tp}',${i})">↺</button>`:''}</div></td>`+
       `<td class="ccur"><select class="${cur==='VND'?'cur-vnd':'cur-lak'}" onchange="uCur('${tp}',${i},this)"><option value="LAK"${cur==='LAK'?' selected':''}>LAK</option><option value="VND"${cur==='VND'?' selected':''}>VND</option></select></td>`+
@@ -256,11 +259,11 @@ function sum(){
   let tLak=0,tVnd=0,ct=0,qt=0,ctL=0,ctV=0;
   D.mt.forEach(x=>{
     let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.mt,c=x.cur==='VND'?'VND':'LAK';
-    if(q>0||x.n.trim()||x.d){cm++;qm+=q;if(c==='VND'){mVnd+=q*pr;if(q>0)cmV++}else{mLak+=q*pr;if(q>0)cmL++}}
+    if(q>0||(x.seller||'').trim()||(x.n||'').trim()||x.d){cm++;qm+=q;if(c==='VND'){mVnd+=q*pr;if(q>0)cmV++}else{mLak+=q*pr;if(q>0)cmL++}}
   });
   D.tap.forEach(x=>{
     let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE.tap,c=x.cur==='VND'?'VND':'LAK';
-    if(q>0||x.n.trim()||x.d){ct++;qt+=q;if(c==='VND'){tVnd+=q*pr;if(q>0)ctV++}else{tLak+=q*pr;if(q>0)ctL++}}
+    if(q>0||(x.seller||'').trim()||(x.n||'').trim()||x.d){ct++;qt+=q;if(c==='VND'){tVnd+=q*pr;if(q>0)ctV++}else{tLak+=q*pr;if(q>0)ctL++}}
   });
   $('mtLak').textContent=fM(mLak)+' LAK';
   $('mtSub').textContent=`${fM(mVnd)} VND • ${cm} chuyến (SL: ${Number(qm.toFixed(2))})`;
@@ -309,13 +312,13 @@ function imJ(e){
 }
 function exC(){
   let today=new Date().toISOString().slice(0,10);
-  let L=['SO MUA CUI','LoaiCui,STT,Ngay,SoLuong,DonGia,DonViTien,ThanhTien,GhiChu'];
+  let L=['SO MUA CUI','LoaiCui,STT,Ngay,NguoiBan,SoLuong,DonGia,DonViTien,ThanhTien,GhiChu'];
   ['mt','tap'].forEach(tp=>{
     let nm=tp=='mt'?'MaiTieu':'CuiTap';
     D[tp].forEach((x,i)=>{
       let q=pQty(x.q),pr=pNum(x.p)||DEF_PRICE[tp],c=x.cur==='VND'?'VND':'LAK';
-      if(x.d||q>0||x.n.trim()){
-        L.push(`${nm},${i+1},"${x.d}",${q},${pr},${c},${Math.round(q*pr)},"${(x.n||'').replace(/"/g,'""')}"`);
+      if(x.d||q>0||(x.seller||'').trim()||(x.n||'').trim()){
+        L.push(`${nm},${i+1},"${x.d}","${(x.seller||'').replace(/"/g,'""')}",${q},${pr},${c},${Math.round(q*pr)},"${(x.n||'').replace(/"/g,'""')}"`);
       }
     });
   });
